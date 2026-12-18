@@ -23,7 +23,7 @@ public class LangContext extends ContextWrapper {
 
         SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext());
 
-        String lang = settings.getString("lang", "en");
+        String lang = settings.getString("lang", "zh-rCN"); // 自定义版：首次启动默认简体中文界面
         String[] langArr = lang.split("-");
         Locale locale;
         switch(langArr.length){
@@ -62,7 +62,9 @@ public class LangContext extends ContextWrapper {
     public static Context load(Context context, String lang) {
         Configuration config = context.getResources().getConfiguration();
 
-        Locale locale = new Locale(lang);
+        // 支持 "zh-rCN"、"ja"、"en" 这类资源限定符写法；以前直接 new Locale(lang)
+        // 会把 "zh-rCN" 整个当成语言代码，导致中文关键词资源加载不到。
+        Locale locale = parseLocale(lang);
         Locale.setDefault(locale);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
@@ -78,6 +80,34 @@ public class LangContext extends ContextWrapper {
         }
 
         return context;
+    }
+
+    /**
+     * 解析语言字符串：既支持 "zh-rCN"（Android 旧式资源限定符），
+     * 也支持 "zh-CN"（BCP-47 写法）和 "ja" 这种只有语言的写法。
+     */
+    private static Locale parseLocale(String lang) {
+        if (lang == null || lang.trim().isEmpty()) {
+            return Locale.ENGLISH;
+        }
+        String[] parts = lang.trim().split("-");
+        String language = parts[0];
+        String country = "";
+        if (parts.length >= 2) {
+            String second = parts[1];
+            if (second.startsWith("r") && second.length() == 3) {
+                country = second.substring(1);        // zh-rCN -> CN
+            } else {
+                country = second;                     // zh-CN  -> CN
+            }
+        }
+        if (country.isEmpty()) {
+            if ("zh".equalsIgnoreCase(language)) {
+                return Locale.CHINA;                  // 简体中文资源放在 values-zh-rCN
+            }
+            return new Locale(language);
+        }
+        return new Locale(language, country);
     }
 
     @SuppressWarnings("deprecation")

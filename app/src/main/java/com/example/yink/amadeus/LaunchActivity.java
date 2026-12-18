@@ -1,5 +1,7 @@
 package com.example.yink.amadeus;
 
+import android.Manifest;
+import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
@@ -7,13 +9,15 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.media.MediaPlayer;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.preference.PreferenceManager;
-import android.support.v4.app.NotificationCompat;
-import android.support.v4.app.TaskStackBuilder;
-import android.support.v4.content.ContextCompat;
-import android.support.v7.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.app.NotificationCompat;
+import androidx.core.app.TaskStackBuilder;
+import androidx.core.content.ContextCompat;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
@@ -21,6 +25,8 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 public class LaunchActivity extends AppCompatActivity {
+
+    private static final String NOTIFICATION_CHANNEL_ID = "amadeus_general";
 
     private ImageView connect, cancel, logo;
     private TextView status;
@@ -43,14 +49,9 @@ public class LaunchActivity extends AppCompatActivity {
         }
     };
 
-    private boolean isAppInstalled(Context context, String packageName) {
-        try {
-            context.getPackageManager().getApplicationInfo(packageName, 0);
-            return true;
-        } catch (PackageManager.NameNotFoundException e) {
-            return false;
-        }
-    }
+    /* 原版这里会检查手机是否装了 Google App（com.google.android.googlequicksearchbox），
+     * 没装就不让点“连接”。改造后语音识别走腾讯云，不再依赖 Google App，
+     * 因此把检查逻辑整体删除。 */
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -65,10 +66,6 @@ public class LaunchActivity extends AppCompatActivity {
 
         aniHandle.post(aniRunnable);
 
-        if (!isAppInstalled(LaunchActivity.this, "com.google.android.googlequicksearchbox")) {
-            status.setText(R.string.google_app_error);
-        }
-
         if (Alarm.isPlaying()) {
             status.setText(R.string.incoming_call);
             win.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED | WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD);
@@ -76,13 +73,21 @@ public class LaunchActivity extends AppCompatActivity {
         }
 
         if (settings.getBoolean("show_notification", false)) {
-            showNotification();
+            // Android 13（API 33）起，发通知需要运行时授权 POST_NOTIFICATIONS
+            if (Build.VERSION.SDK_INT >= 33
+                    && ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(this,
+                        new String[]{Manifest.permission.POST_NOTIFICATIONS}, 11303);
+            } else {
+                showNotification();
+            }
         }
 
         connect.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (!isPressed && isAppInstalled(LaunchActivity.this, "com.google.android.googlequicksearchbox")) {
+                if (!isPressed) {
                     isPressed = true;
 
                     connect.setImageResource(R.drawable.connect_select);
@@ -169,8 +174,6 @@ public class LaunchActivity extends AppCompatActivity {
 
         if (isPressed) {
             status.setText(R.string.disconnected);
-        } else if (!isAppInstalled(LaunchActivity.this, "com.google.android.googlequicksearchbox")) {
-            status.setText(R.string.google_app_error);
         } else if (Alarm.isPlaying()) {
             status.setText(R.string.incoming_call);
         } else {
@@ -182,8 +185,28 @@ public class LaunchActivity extends AppCompatActivity {
         cancel.setImageResource(R.drawable.cancel_unselect);
     }
 
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        // Android 13+：用户同意通知权限后立即显示状态栏通知
+        if (requestCode == 11303 && grantResults.length > 0
+                && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+            showNotification();
+        }
+    }
+
     private void showNotification() {
-        NotificationCompat.Builder builder = new NotificationCompat.Builder(LaunchActivity.this)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            // Android 8.0+ 必须先创建通知渠道，否则通知不会显示
+            NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+            NotificationChannel channel = new NotificationChannel(
+                    NOTIFICATION_CHANNEL_ID,
+                    getString(R.string.app_name),
+                    NotificationManager.IMPORTANCE_DEFAULT);
+            nm.createNotificationChannel(channel);
+        }
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(LaunchActivity.this,
+                NOTIFICATION_CHANNEL_ID)
                 .setSmallIcon(R.drawable.xp2)
                 .setContentTitle(getString(R.string.app_name))
                 .setContentText(getString(R.string.notification_text));
@@ -191,7 +214,8 @@ public class LaunchActivity extends AppCompatActivity {
         TaskStackBuilder stackBuilder = TaskStackBuilder.create(LaunchActivity.this);
         stackBuilder.addParentStack(MainActivity.class);
         stackBuilder.addNextIntent(resultIntent);
-        PendingIntent resultPendingIntent = stackBuilder.getPendingIntent(0, PendingIntent.FLAG_UPDATE_CURRENT);
+        PendingIntent resultPendingIntent = stackBuilder.getPendingIntent(0,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         builder.setContentIntent(resultPendingIntent);
         NotificationManager notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
         notificationManager.notify(0, builder.build());
