@@ -13,7 +13,7 @@ import android.media.MediaPlayer;
 import android.media.audiofx.Visualizer;
 import android.net.Uri;
 import android.preference.PreferenceManager;
-import android.support.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.util.Log;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -21,6 +21,7 @@ import android.widget.TextView;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Random;
 
 class Amadeus {
@@ -201,7 +202,7 @@ class Amadeus {
 
     static void responseToInput(String input, Context context, Activity activity) {
         VoiceLine[] specificLines = null;
-        input = input.toLowerCase();
+        input = input.toLowerCase(Locale.ROOT);
 
         if (containInput(input,context.getString(R.string.nullpo))) {
             shaman_girls++;
@@ -259,9 +260,30 @@ class Amadeus {
         Amadeus.speak(specificLines[intTarget], activity);
     }
 
+    /**
+     * 判断识别文本里是否包含某个关键词。
+     * 一个字符串资源里可以用竖线 “|” 放多个同义/常见识别结果，例如：
+     *   克里斯蒂娜|克莉斯缇娜|クリスティーナ
+     * 只要命中任意一个就算匹配。这样是因为不同语音识别引擎写同一个名字时
+     * 汉字/假名写法可能不一样（比如“时间机器”和“时间机器”）。
+     */
+    static boolean containsKeyword(final String input, final String packedKeywords) {
+        if (input == null || packedKeywords == null) {
+            return false;
+        }
+        String lowerInput = input.toLowerCase(Locale.ROOT);
+        for (String alias : packedKeywords.split("\\|")) {
+            String keyword = alias.trim().toLowerCase(Locale.ROOT);
+            if (!keyword.isEmpty() && lowerInput.contains(keyword)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private static boolean containInput(final String input, final String... strings){
         for(String s:strings){
-            if(input.contains(s)) return true;
+            if (containsKeyword(input, s)) return true;
         }
         return false;
     }
