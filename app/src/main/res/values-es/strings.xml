@@ -1,10 +1,10 @@
-﻿<resources>
+<resources>
     <string name="app_name">Amadeus</string>
     <string name="call">¿Conectar a Kurisu?</string>
     <string name="connecting">Conectando…</string>
     <string name="disconnected">Desconectado.</string>
     <string name="default_lang">es</string>
-    <string name="default_recog_lang">es-ES</string>
+    <string name="default_recog_lang">zh-CN</string>
     <string name="google_app_error">Google App no fue detectado.</string>
 
 

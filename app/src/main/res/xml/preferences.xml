@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceCategory android:title="@string/pref_asr_settings">
+        <EditTextPreference
+            android:key="tencent_secret_id"
+            android:title="@string/pref_tencent_secret_id"
+            android:summary="@string/pref_tencent_secret_id_desc"
+            android:dialogTitle="@string/pref_tencent_secret_id" />
+        <EditTextPreference
+            android:key="tencent_secret_key"
+            android:title="@string/pref_tencent_secret_key"
+            android:summary="@string/pref_tencent_secret_key_desc"
+            android:dialogTitle="@string/pref_tencent_secret_key" />
+    </PreferenceCategory>
     <PreferenceCategory android:title="@string/pref_app_settings">
         <SwitchPreference
             android:defaultValue="false"

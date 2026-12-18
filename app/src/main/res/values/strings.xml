@@ -5,12 +5,18 @@
     <string name="connecting">Connecting…</string>
     <string name="disconnected">Disconnected.</string>
     <string name="default_lang">en</string>
-    <string name="default_recog_lang">en-US</string>
+    <!-- 自定义版：默认识别语言设为普通话，可在设置里切换为日语/英语 -->
+    <string name="default_recog_lang">zh-CN</string>
     <string name="google_app_error">Google App wasn\'t detected.</string>
     <string name="incoming_call">Call from Kurisu.</string>
     <string name="notification_text">Your waifu misses you.</string>
 
     <!-- Settings -->
+    <string name="pref_asr_settings">Tencent Cloud Speech Recognition</string>
+    <string name="pref_tencent_secret_id">Tencent Cloud SecretId</string>
+    <string name="pref_tencent_secret_id_desc">Required. Create an API key in Tencent Cloud console (CAM → API Key Management).</string>
+    <string name="pref_tencent_secret_key">Tencent Cloud SecretKey</string>
+    <string name="pref_tencent_secret_key_desc">Required. Paired with SecretId. A sub-account with ASR permission only is recommended.</string>
     <string name="pref_app_settings">Application settings</string>
     <string name="pref_recog_lang">Recognition language</string>
     <string name="pref_recog_lang_desc">Select voice recognition language</string>
