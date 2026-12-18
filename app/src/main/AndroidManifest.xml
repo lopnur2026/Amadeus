@@ -1,20 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.example.yink.amadeus">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- 自定义版：调用腾讯云一句话识别需要联网 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Android 13+ 状态栏通知权限 -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Android 12+ 闹钟精确调度权限（没有授权时代码会回退为非精确闹钟） -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
 
     <application
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
         <activity
             android:name=".MainActivity"
+            android:exported="false"
             android:parentActivityName=".LaunchActivity"
             android:screenOrientation="portrait">
             <meta-data
@@ -26,6 +32,7 @@
         </activity>
         <activity
             android:name=".LaunchActivity"
+            android:exported="true"
             android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -35,6 +42,7 @@
         </activity>
         <activity
             android:name=".SettingsActivity"
+            android:exported="false"
             android:label="Preferences"
             android:parentActivityName=".LaunchActivity"
             android:theme="@style/PreferenceTheme">
@@ -45,6 +53,7 @@
         <activity
             android:name=".AlarmActivity"
             android:excludeFromRecents="true"
+            android:exported="false"
             android:label="Alarms"
             android:noHistory="true"
             android:theme="@style/AlarmDialog">
@@ -55,8 +64,11 @@
         </activity>
         <service
             android:name=".AlarmService"
-            android:enabled="true" />
-        <receiver android:name=".AlarmReceiver" />
+            android:enabled="true"
+            android:exported="false" />
+        <receiver
+            android:name=".AlarmReceiver"
+            android:exported="false" />
         <receiver
             android:name=".AlarmBootReceiver"
             android:enabled="true"
