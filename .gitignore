@@ -36,7 +36,7 @@ local.properties
 ._*
 .Spotlight-V100
 .Trashes
-thumbs.db
+ehthumbs.db
 Thumbs.db
 
 # 自定义版：本地打包产物目录（APK / 源码压缩包）
