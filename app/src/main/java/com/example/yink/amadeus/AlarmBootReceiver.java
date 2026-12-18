@@ -7,7 +7,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
 import android.preference.PreferenceManager;
-import android.support.v4.content.WakefulBroadcastReceiver;
+import androidx.legacy.content.WakefulBroadcastReceiver;
 import android.util.Log;
 
 public class AlarmBootReceiver extends WakefulBroadcastReceiver {
@@ -24,7 +24,8 @@ public class AlarmBootReceiver extends WakefulBroadcastReceiver {
             AlarmManager alarmManager = (AlarmManager) context.getSystemService(
                     Context.ALARM_SERVICE);
             PendingIntent pendingIntent = PendingIntent.getBroadcast(context,
-                    Alarm.ALARM_ID, new Intent(context, AlarmReceiver.class), 0);
+                    Alarm.ALARM_ID, new Intent(context, AlarmReceiver.class),
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, settings.getLong("alarm_time", 0), pendingIntent);
