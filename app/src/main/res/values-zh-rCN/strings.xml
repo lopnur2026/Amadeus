@@ -5,12 +5,17 @@
     <string name="connecting">连接中...</string>
     <string name="disconnected">断开连接</string>
     <string name="default_lang">zh-rCN</string>
-    <string name="default_recog_lang">en-US</string>
+    <string name="default_recog_lang">zh-CN</string>
     <string name="google_app_error">没有检测到Google App</string>
     <string name="incoming_call">来自助手的电话</string>
     <string name="notification_text">你的老婆想你了</string>
 
     <!-- Settings -->
+    <string name="pref_asr_settings">腾讯云语音识别（普通话 / 日语）</string>
+    <string name="pref_tencent_secret_id">腾讯云 SecretId</string>
+    <string name="pref_tencent_secret_id_desc">必填：腾讯云控制台 → 访问管理 → API密钥管理 里创建</string>
+    <string name="pref_tencent_secret_key">腾讯云 SecretKey</string>
+    <string name="pref_tencent_secret_key_desc">必填：与 SecretId 配对的密钥（建议用仅有语音识别权限的子账号）</string>
     <string name="pref_app_settings">设置</string>
     <string name="pref_recog_lang">语音识别</string>
     <string name="pref_recog_lang_desc">选择语种</string>
@@ -80,35 +85,36 @@
     <string name="line_ok">什么？</string>
 
     <!-- Input strings -->
-    <string name="christina">christina</string>
-    <string name="nullpo">nullpo</string>
-    <string name="the_zombie">the zombie</string>
-    <string name="the_zombie2">the zombie</string>
-    <string name="celeb17">celeb seventeen</string>
-    <string name="atchannel">atchannel</string>
-    <string name="kurigohan">kurigohan</string>
-    <string name="kamehameha">kamehameha</string>
-    <string name="salieri">salieri</string>
-    <string name="maho">maho</string>
-    <string name="hiyajo">hiyajo</string>
-    <string name="time_machine">time machine</string>
-    <string name="cern">cern</string>
-    <string name="time_travel">time travel</string>
-    <string name="time_travel2">time travel</string>
-    <string name="memory">memory</string>
-    <string name="amadeus">amadeus</string>
-    <string name="science">science</string>
-    <string name="hello">hello</string>
-    <string name="good_morning">good morning</string>
-    <string name="konnichiwa">good afternoon</string>
-    <string name="good_evening">good evening</string>
-    <string name="nice_body">nice body</string>
-    <string name="hot">hot</string>
-    <string name="sexy">sexy</string>
-    <string name="boobies">boobies</string>
-    <string name="oppai">oppai</string>
-    <string name="robotics_notes">Robotics Notes</string>
-    <string name="antimatter">antimatter</string>
-    <string name="assistant">assistant</string>
-    <string name="open">open</string>
+    <!-- 自定义版：本地化为中文触发词，并把语音识别常见写法用 “|” 并列，任意命中即可 -->
+    <string name="christina">克里斯蒂娜|克莉斯缇娜|克里斯汀娜|克莉丝缇娜|克里斯提娜|christina</string>
+    <string name="nullpo">nullpo|ぬるぽ|ヌルポ|那鲁破</string>
+    <string name="the_zombie">僵尸|丧尸|the zombie</string>
+    <string name="the_zombie2">僵尸|丧尸|the zombie</string>
+    <string name="celeb17">celeb seventeen|celeb17|知名少女|名流十七|セレブセブンティーン</string>
+    <string name="atchannel">atchannel|at channel|艾特频道|@频道|阿特频道</string>
+    <string name="kurigohan">栗子饭|栗饭|板栗饭|kurigohan</string>
+    <string name="kamehameha">龟派气功|卡梅哈梅哈|kamehameha</string>
+    <string name="salieri">萨列里|萨利埃里|salieri</string>
+    <string name="maho">真帆|玛荷|maho</string>
+    <string name="hiyajo">比屋定|hiyajo</string>
+    <string name="time_machine">时间机器|时光机|时间机|time machine</string>
+    <string name="cern">欧洲核子|欧洲核子研究中心|cern|瑟恩|色恩</string>
+    <string name="time_travel">时间旅行|时空旅行|时光旅行|time travel</string>
+    <string name="time_travel2">时间旅行|时空旅行|时光旅行|time travel</string>
+    <string name="memory">记忆|内存|memory</string>
+    <string name="amadeus">阿玛迪斯|阿马迪乌斯|阿玛迪乌斯|amadeus</string>
+    <string name="science">科学|science</string>
+    <string name="hello">你好|您好|哈喽|哈罗|hello</string>
+    <string name="good_morning">早上好|早安|good morning</string>
+    <string name="konnichiwa">下午好|午安|good afternoon|你好</string>
+    <string name="good_evening">晚上好|晚安|good evening</string>
+    <string name="nice_body">好身材|身材真好|身材不错|nice body</string>
+    <string name="hot">火辣|热辣|性感|hot</string>
+    <string name="sexy">性感|sexy</string>
+    <string name="boobies">欧派|胸部|boobies</string>
+    <string name="oppai">欧派|oppai</string>
+    <string name="robotics_notes">机器人笔记|Robotics Notes</string>
+    <string name="antimatter">反物质|antimatter</string>
+    <string name="assistant">助手|assistant</string>
+    <string name="open">打开|开启|open</string>
 </resources>
