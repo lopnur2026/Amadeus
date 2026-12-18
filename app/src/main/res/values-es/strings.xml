@@ -1,4 +1,4 @@
-<resources>
+﻿<resources>
     <string name="app_name">Amadeus</string>
     <string name="call">¿Conectar a Kurisu?</string>
     <string name="connecting">Conectando…</string>
