@@ -1,11 +1,11 @@
-﻿<resources>
+<resources>
     <!-- LaunchActivity -->
     <string name="app_name">Amadeus</string>
     <string name="call">Se connecter à Kurisu ?</string>
     <string name="connecting">Connexion…</string>
     <string name="disconnected">Déconnecté.</string>
     <string name="default_lang">fr</string>
-    <string name="default_recog_lang">fr-FR</string>
+    <string name="default_recog_lang">zh-CN</string>
     <string name="google_app_error">Application Google non détectée.</string>
     <string name="incoming_call">Appel de Kurisu.</string>
     <string name="notification_text">Vous manquez à votre waifu.</string>

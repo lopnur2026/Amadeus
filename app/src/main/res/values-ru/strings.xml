@@ -4,7 +4,7 @@
     <string name="connecting">Подключение…</string>
     <string name="disconnected">Отключено.</string>
     <string name="default_lang">ru</string>
-    <string name="default_recog_lang">ru-RU</string>
+    <string name="default_recog_lang">zh-CN</string>
     <string name="google_app_error">Google App не найден.</string>
     <string name="incoming_call">Звонок от Курису.</string>
     <string name="notification_text">Твоя вайфу скучает по тебе.</string>

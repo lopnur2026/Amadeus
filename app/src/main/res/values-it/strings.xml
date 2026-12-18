@@ -5,7 +5,7 @@
     <string name="connecting">Collegamento…</string>
     <string name="disconnected">Disconnesso.</string>
     <string name="default_lang">it</string>
-    <string name="default_recog_lang">en-US</string>
+    <string name="default_recog_lang">zh-CN</string>
     <string name="google_app_error">App Google  non rilevata.</string>
     <string name="incoming_call">Chiamata da Kurisu.</string>
     <string name="notification_text">Manchi alla tua waifu.</string>
